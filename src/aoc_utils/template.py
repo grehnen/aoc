@@ -1,3 +1,5 @@
+import re
+from itertools import permutations
 from math import prod
 
 from aoc_utils import (
