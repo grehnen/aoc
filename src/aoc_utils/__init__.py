@@ -270,6 +270,12 @@ class Vector2(Coord2):
     def __add__(self, other) -> "Vector2":
         return Vector2(super().__add__(other))
 
+    def rotate(self, turn_right: bool):
+        if turn_right:
+            self.x, self.y = self.y, -self.x
+        else:
+            self.x, self.y = -self.y, self.x
+
     @staticmethod
     def all_directions(diagonal=True) -> list["Vector2"]:
         directions = [Vector2(0, 1), Vector2(1, 0), Vector2(0, -1), Vector2(-1, 0)]
