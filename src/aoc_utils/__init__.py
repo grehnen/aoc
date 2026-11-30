@@ -363,6 +363,9 @@ class Grid[T]:
             for x, value in enumerate(row):
                 yield Coord2(x, y), value
 
+    def has_value(self, pos: Coord2 | tuple[int, int]) -> bool:
+        return pos in self and bool(self[pos])
+
     @staticmethod
     def filled[V](width: int, height: int, value: V) -> "Grid[V]":
         return Grid([[value] * width for _ in range(height)])
