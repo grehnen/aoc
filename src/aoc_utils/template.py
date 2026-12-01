@@ -1,6 +1,8 @@
 import re
+from collections import defaultdict
 from itertools import permutations
 from math import prod
+from statistics import median
 
 from aoc_utils import (
     Coord2,
