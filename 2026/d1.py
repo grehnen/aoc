@@ -17,35 +17,17 @@ from aoc_utils import (
 file_content: list[str] = fetch_input(__file__)
 
 
-def solve_1():
+def solve():
     d = defaultdict(int)
     for l in file_content:
         d[l] += 1
 
-    l = []
-    for i, v in d.items():
-        if v in {6, 7}:
-            l.append(int(i))
+    d_s = sorted(d.items(), key=lambda tup: tup[1], reverse=True)
 
-    print(l)
+    a = [int(x[0]) for x in d_s[:3]]
+    b = [int(x[0]) for x in d_s[-3:]]
 
-    return prod(l)
+    return prod(a), prod(b)
 
 
-def solve_2():
-    d = defaultdict(int)
-    for l in file_content:
-        d[l] += 1
-
-    l = []
-    for i, v in d.items():
-        if v in {1, 2}:
-            l.append(int(i))
-
-    print(l)
-
-    return prod(l)
-
-
-print(solve_1())
-print(solve_2())
+print(solve())
