@@ -15,7 +15,7 @@ from aoc_utils import (
     ints,
 )
 
-file_content: list[str] = fetch_input(__file__)
+f_c: list[str] = fetch_input(__file__)
 
 w = "roygbv"
 
@@ -37,7 +37,7 @@ def distance(f, t):
 def solve_1():
     count = 0
     l = "r"
-    for wp in file_content[0]:
+    for wp in f_c[0]:
         count += distance(l, wp)
         l = w
 
@@ -45,8 +45,12 @@ def solve_1():
 
 
 def solve_2():
-    # assuming there is atleast one orange input
-    return len(file_content[0]) * len(w) - (len(w) - 1)
+    for c in w[1:]:
+        if c in f_c[0]:
+            l_w = c
+            break
+
+    return len(f_c[0]) * len(w) - (len(w) - w.index(l_w))
 
 
 print(solve_1())
