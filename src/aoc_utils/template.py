@@ -10,24 +10,27 @@ from aoc_utils import (
     Grid,
     Vector2,
     Vector3,
+    cycle_alpha_char,
+    cycle_alpha_string,
     fetch_input,
     floats,
     ints,
+    sorted_dict,
 )
 
-file_content: list[str] = fetch_input(__file__)
+fc: list[str] = fetch_input(__file__)
 
 
 def solve_1():
-    count = 0
+    c = 0
 
-    return count
+    return c
 
 
 def solve_2():
-    count = 0
+    c = 0
 
-    return count
+    return c
 
 
 print(solve_1())
