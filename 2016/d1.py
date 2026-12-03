@@ -18,7 +18,7 @@ file_content: list[str] = fetch_input(__file__)
 
 def solve_1():
     v = Vector2(0, 0)
-    d = Vector2(0, 1)
+    d = Vector2(0, -1)
     for inst in file_content[0].split(", "):
         d.rotate(inst[0] == "R")
         v += d * ints(inst)[0]
