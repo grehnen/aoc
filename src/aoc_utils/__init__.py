@@ -307,9 +307,10 @@ class Vector2(Coord2):
 
     def rotate(self, turn_right: bool):
         if turn_right:
-            self.x, self.y = self.y, -self.x
-        else:
             self.x, self.y = -self.y, self.x
+        else:
+            self.x, self.y = self.y, -self.x
+        return self
 
     @staticmethod
     def all_directions(diagonal=True) -> list["Vector2"]:
