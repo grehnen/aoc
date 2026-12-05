@@ -44,35 +44,11 @@ def press_button(b, v) -> int:
     return nv if len(str(nv)) <= 4 else v
 
 
-def press_buttons(
-    b1: str,
-    b2: str,
-    b3: str,
-) -> int:
-    b_l = [b1, b2, b3]
-    c = 0
-    for b in b_l:
-        c = press_button(b, c)
-    return c
-
-
-def solve_1():
-    bu = fc[0]
-    bu_l = bu.replace("[", "").replace("]", "").split()
-    bu_l.append("")
-    v = set()
-    for b1 in bu_l:
-        for b2 in bu_l:
-            for b3 in bu_l:
-                v.add(press_buttons(b1, b2, b3))
-
-    return sum(v)
-
-
-def solve_2():
+def solve():
     bu = fc[0]
     bu_l = bu.replace("[", "").replace("]", "").split()
     vs = {0}
+    i = 0
     while True:
         nvs = set()
         for v in vs:
@@ -83,8 +59,11 @@ def solve_2():
         else:
             break
 
-    return sum(vs)
+        i += 1
+        if i == 3:
+            part1 = sum(vs)
+
+    return part1, sum(vs)
 
 
-print(solve_1())
-print(solve_2())
+print(solve())
