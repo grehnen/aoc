@@ -110,13 +110,20 @@ def solve_2():
 
     g = populate_grid(l_c, g)
 
-    g = g.transposed()
-    g = g.rotated()
-    g = g.rotated()
-    for i in range(1, 4):
-        print(i, g.find(i))
+    d_one = Coord2(47, 30)
+    d_two = Coord2(29, 59)
+    d_three = Coord2(56, 35)
 
-    return g.find(2026) + Vector2(20, 26)
+    while (d_one - d_two != g.find(1) - g.find(2)) or (
+        d_one - d_three != g.find(1) - g.find(3)
+    ):
+        g = g.transposed()
+        for _ in range(4):
+            g = g.rotated()
+            if d_one - d_two == g.find(1) - g.find(2):
+                break
+
+    return g.find(2026) - g.find(1) + d_one
 
 
 print(solve_1())
