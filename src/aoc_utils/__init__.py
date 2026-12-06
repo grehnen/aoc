@@ -448,6 +448,9 @@ class Grid[T]:
     def transposed(self) -> "Grid[T]":
         return Grid(zip(*self.grid))
 
+    def rotated(self) -> "Grid[T]":
+        return Grid(zip(*self.grid[::-1]))
+
     def neighbors(
         self,
         pos: Coord2,
