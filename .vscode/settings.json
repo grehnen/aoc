@@ -9,5 +9,6 @@
       "source.organizeImports.ruff": "explicit"
     }
   },
-  "editor.tabSize": 4
+  "editor.tabSize": 4,
+  "python.terminal.useEnvFile": true
 }
