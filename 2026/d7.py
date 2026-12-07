@@ -58,61 +58,57 @@ def solve_1():
             c_d[n] = c1 + v
 
 
-d: dict[str, list[str]] = defaultdict(list)
-
-
-def get_coord_funky(loc, v):
-    if "from" in v:
-        f = get_coord(v.split()[0])
-        c = ints(v)[0], ints(v)[1]
-        return f - c
-
-    if "between" in v:
-        l = v.split()[0]
-        b1 = v.split()[-3]
-        b2 = v.split()[-1]
-
-        mid = get_coord(l)
-        c = get_coord(b1 if loc == b2 else b2)
-
-        return (mid - c) + mid
-
-
-def get_coord(loc: str) -> Coord2:
-    if loc not in d:
-        for vl in d.values():
-            for v in vl:
-                if loc in {v.split()[-1], v.split()[-3]}:
-                    get_coord_funky(loc, v)
-
-    l = d[loc]
-    for c in l:
-        if "at" in c:
-            return Coord2(ints(c)[0], ints(c)[1])
-
-    for c in l:
-        if "from" in c:
-            f = get_coord(c.split()[-1])
-            c = ints(c)[0], ints(c)[1]
-            return f + c
-
-    for c in l:
-        if "between" in c:
-            b1 = c.split()[-3]
-            b2 = c.split()[-1]
-
-            c1 = get_coord(b1)
-            c2 = get_coord(b2)
-
-            return ((c2 - c1) * 0.5) + c1
-    raise KeyError(loc)
-
-
 def solve_2():
-    for l in fc:
-        d[l.split()[0]].append(l)
+    s: dict[str, Coord2] = {}
+    us = set(fc)
+    p = True
+    while p:
+        p = False
+        for c in fc:
+            if c not in us:
+                continue
+            locs = re.findall(r"[A-Z]+", c)
 
-    return get_coord("X")
+            match len(locs):
+                case 1:
+                    s[locs[0]] = Coord2(ints(c)[0], ints(c)[1])
+                    p = True
+                    us.remove(c)
+
+                case 2:
+                    if locs[1] in s:
+                        s[locs[0]] = s[locs[1]] + Vector2(ints(c)[0], ints(c)[1])
+                        p = True
+                        us.remove(c)
+                    elif locs[0] in s:
+                        s[locs[1]] = s[locs[0]] - Vector2(ints(c)[0], ints(c)[1])
+                        p = True
+                        us.remove(c)
+
+                case 3:
+                    mid, l1, l2 = locs
+                    if len(set(locs).intersection(s)) == 2:
+                        if {l1, l2}.issubset(s):
+                            c1 = s[l1]
+                            c2 = s[l2]
+                            v = (c2 - c1) * 0.5
+                            s[mid] = c1 + v
+
+                        elif {mid, l2}.issubset(s):
+                            m = s[mid]
+                            c2 = s[l2]
+                            s[l1] = (m * 2) + c2
+
+                        elif {mid, l1}.issubset(s):
+                            m = s[mid]
+                            c1 = s[l1]
+                            s[l2] = (m * 2) + c1
+                        else:
+                            raise ValueError("wtf")
+
+                        p = True
+                        us.remove(c)
+    return s.get("X")
 
 
 print(solve_1())
