@@ -150,8 +150,8 @@ class Coord2:
         else:
             raise TypeError("Operand must be Coord2 or tuple of two integers")
 
-    def __mul__(self, other: int) -> "Coord2":
-        return Coord2(self.x * other, self.y * other)
+    def __mul__(self, other) -> "Coord2":
+        return Coord2(int(self.x * other), int(self.y * other))
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Coord2):
