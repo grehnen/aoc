@@ -458,7 +458,7 @@ class Grid[T]:
         distance=1,
         include_self=False,
         include_out_of_bounds=False,
-    ) -> list[Coord2]:
+    ) -> list[tuple[Coord2, T]]:
         x, y = pos
         offsets = [
             (dx, dy)
@@ -469,7 +469,7 @@ class Grid[T]:
         if not diagonal:
             offsets = [(dx, dy) for dx, dy in offsets if dx == 0 or dy == 0]
         return [
-            Coord2(x + dx, y + dy)
+            (Coord2(x + dx, y + dy), self[x + dx, y + dy])
             for dx, dy in offsets
             if self.is_in_bounds(Coord2(x + dx, y + dy)) or include_out_of_bounds
         ]
@@ -478,8 +478,7 @@ class Grid[T]:
         self, pos: Coord2, diagonal=True, distance=1, include_self=False
     ) -> list[T]:
         return [
-            self[coord]
-            for coord in self.neighbors(pos, diagonal, distance, include_self)
+            value for _, value in self.neighbors(pos, diagonal, distance, include_self)
         ]
 
     def get_any_direction_word_count(self, word: Sequence[object]) -> int:
