@@ -399,6 +399,9 @@ class Grid[T]:
             for x, value in enumerate(row):
                 yield Coord2(x, y), value
 
+    def __len__(self):
+        return self.width * self.height
+
     def has_value(self, pos: Coord2 | tuple[int, int]) -> bool:
         return pos in self and bool(self[pos])
 

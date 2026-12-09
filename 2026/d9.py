@@ -22,9 +22,9 @@ fc: list[str] = fetch_input(__file__)
 
 
 def can_connect(c: Coord2, n: tuple[Coord2, str]):
-    nc, t = n
+    nc, nt = n
     v = Vector2(nc - c)
-    match t:
+    match nt:  # Neighbor trace
         case "#":
             return False
         case ".":
@@ -43,6 +43,80 @@ def can_connect(c: Coord2, n: tuple[Coord2, str]):
             return v in {Vector2.DOWN, Vector2.RIGHT}
 
 
+def must_connect(c: Coord2, n: tuple[Coord2, str]):
+    _, t = n
+    if t == ".":
+        return False
+    return can_connect(c, n)
+
+
+def get_candidates(c: Coord2, g: Grid[str]) -> set[str]:
+    must: list[Vector2] = []
+    can: list[Vector2] = []
+    for n in g.neighbors(c, diagonal=False):
+        nc, _ = n
+        v = Vector2(nc - c)
+        if must_connect(c, n):
+            must.append(v)
+        elif can_connect(c, n):
+            can.append(v)
+    if len(must) > 2:
+        raise ValueError("Tile can only connect to 2 other tiles")
+    if len(must) + len(can) < 2:
+        raise ValueError("Tile must connect to 2 other tiles")
+
+    if len(must) == 2:
+        return set(get_trace_from_dirs(must[0], must[1]))
+    elif len(must) == 1:
+        return {get_trace_from_dirs(must[0], d) for d in can}
+    return {
+        get_trace_from_dirs(can[i], can[j])
+        for i in range(len(can))
+        for j in range(i + 1, len(can))
+    }
+
+
+def update_candidates(g):
+    candidates: dict[Coord2, set[str]] = {}
+    for c, t in g:
+        if t == ".":
+            candidates[c] = get_candidates(c, g)
+    return candidates
+
+
+def get_trace_from_dirs(d1: Vector2, d2: Vector2):
+    dirs = {d1, d2}
+    if dirs == {Vector2.DOWN, Vector2.UP}:
+        return "|"
+    elif dirs == {Vector2.RIGHT, Vector2.LEFT}:
+        return "-"
+    elif dirs == {Vector2.DOWN, Vector2.RIGHT}:
+        return "F"
+    elif dirs == {Vector2.DOWN, Vector2.LEFT}:
+        return "7"
+    elif dirs == {Vector2.UP, Vector2.RIGHT}:
+        return "L"
+    elif dirs == {Vector2.UP, Vector2.LEFT}:
+        return "J"
+    raise ValueError("Invalid dirs: ", dirs)
+
+
+def get_dirs_from_trace(trace: str):
+    if trace == "|":
+        return {Vector2.DOWN, Vector2.UP}
+    elif trace == "-":
+        return {Vector2.RIGHT, Vector2.LEFT}
+    elif trace == "F":
+        return {Vector2.DOWN, Vector2.RIGHT}
+    elif trace == "7":
+        return {Vector2.DOWN, Vector2.LEFT}
+    elif trace == "L":
+        return {Vector2.UP, Vector2.RIGHT}
+    elif trace == "J":
+        return {Vector2.UP, Vector2.LEFT}
+    raise ValueError("Invalid trace: ", trace)
+
+
 def deduce_tile(c: Coord2, nl: list[tuple[Coord2, str]]):
     if len(nl) != 2:
         t = []
@@ -53,19 +127,8 @@ def deduce_tile(c: Coord2, nl: list[tuple[Coord2, str]]):
         if len(nl) != 2:
             return
 
-    ncs = {Vector2(nc[0] - c) for nc in nl}
-    if ncs == {Vector2.DOWN, Vector2.UP}:
-        return "|"
-    elif ncs == {Vector2.RIGHT, Vector2.LEFT}:
-        return "-"
-    elif ncs == {Vector2.DOWN, Vector2.RIGHT}:
-        return "F"
-    elif ncs == {Vector2.DOWN, Vector2.LEFT}:
-        return "7"
-    elif ncs == {Vector2.UP, Vector2.RIGHT}:
-        return "L"
-    elif ncs == {Vector2.UP, Vector2.LEFT}:
-        return "J"
+    d1, d2 = (Vector2(nc[0] - c) for nc in nl)
+    return get_trace_from_dirs(d1, d2)
 
 
 def is_connected(s: tuple[Coord2, str], n: tuple[Coord2, str]):
@@ -114,6 +177,56 @@ def calculate_time(g: Grid[str]):
     return ms
 
 
+def creates_bad_loop(c: Coord2, cand: str, nc: Coord2, n_cand: str, g: Grid[str]):
+    connected = {c, nc}
+    prev_c = nc
+    cur_c = c
+    cur_t = cand
+    while len(connected) < len(g):
+        s = {cur_c + v for v in get_dirs_from_trace(cur_t)}
+        assert len(s) == 2
+        s.remove(prev_c)
+        next_c = s.pop()
+        if next_c == nc:
+            return True
+        next_t = g[next_c]
+        if is_connected((cur_c, cur_t), (next_c, next_t)):
+            prev_c = cur_c
+            cur_c = next_c
+            cur_t = next_t
+            connected.add(cur_c)
+        else:
+            return False
+    return False
+
+
+def is_valid_cand(
+    cand: str, c: Coord2, g: Grid[str], candidates: dict[Coord2, set[str]]
+):
+    for v in get_dirs_from_trace(cand):
+        nc = c + v
+        if nc in candidates:
+            for n_cand in candidates[nc]:
+                if is_connected((c, cand), (nc, n_cand)) and not creates_bad_loop(
+                    c, cand, nc, n_cand, g
+                ):
+                    break
+            else:
+                return False
+    return True
+
+
+def filter_cands(c: Coord2, g: Grid[str], candidates: dict[Coord2, set[str]]):
+    cands = candidates[c]
+
+    f_cands = set()
+    for cand in cands:
+        if is_valid_cand(cand, c, g, candidates):
+            f_cands.add(cand)
+    if len(f_cands) == 1:
+        g[c] = f_cands.pop()
+
+
 def solve(b=False):
     g = Grid(fc)
     p_l = -1
@@ -130,16 +243,14 @@ def solve(b=False):
                 g[c] = ct
 
     if b:
-        complete_sets: list[set[Coord2]] = []
-        completed_set_members: set[Coord2] = set()
-        for c, _ in g:
-            if c in completed_set_members:
-                continue
-            s = get_connected(g, c, set())
-            complete_sets.append(s)
-            completed_set_members.update(s)
-        print(complete_sets)
-        print(len(complete_sets))
+        prev_len_cand = -1
+        candidates: dict[Coord2, set[str]] = update_candidates(g)
+        while len(candidates) != prev_len_cand:
+            prev_len_cand = len(candidates)
+            for c in candidates:
+                filter_cands(c, g, candidates)
+
+            candidates = update_candidates(g)
 
     return calculate_time(g)
 
