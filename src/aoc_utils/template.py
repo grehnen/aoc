@@ -22,7 +22,7 @@ from aoc_lib import (
     sorted_dict,
 )
 
-fc: list[str] = fetch_input(__file__)
+fc = fetch_input(__file__)
 
 
 def solve_1():
