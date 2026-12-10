@@ -2,6 +2,7 @@ import os
 import re
 from collections.abc import Iterable, Iterator, Sequence
 from datetime import datetime
+from functools import cache
 from zoneinfo import ZoneInfo
 
 import requests
@@ -596,6 +597,18 @@ class Grid[T]:
             current_location = prev_step[current_location]
         path.reverse()
         return path
+
+
+@cache
+def a_star_cache(
+    g: Grid,
+    start_marker: object = "S",
+    goal_marker: object = "E",
+    start: Coord2 | None = None,
+    goal: Coord2 | None = None,
+    inpassable: object = "#",
+) -> list[Coord2]:
+    return g.a_star(start_marker, goal_marker, start, goal, inpassable)
 
 
 if __name__ == "__main__":

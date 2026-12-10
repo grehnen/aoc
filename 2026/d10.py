@@ -1,5 +1,7 @@
+import cProfile
 import re
 from collections import defaultdict
+from functools import cache
 from itertools import permutations
 from math import prod
 from statistics import median
@@ -10,6 +12,7 @@ from aoc_utils import (
     Grid,
     Vector2,
     Vector3,
+    a_star_cache,
     cycle_alpha_char,
     cycle_alpha_string,
     fetch_input,
@@ -31,48 +34,63 @@ def solve_region(g: Grid[str]) -> int:
     return c
 
 
-def get_heurisitic(robots: set[Coord2], shelters: set[Coord2], g: Grid[str]):
+@cache
+def get_heurisitic(
+    robots: frozenset[Coord2], shelters: frozenset[Coord2], g: Grid[str]
+):
     l = len(robots)
     assert l == len(shelters)
     r = sorted(robots, key=lambda x: x.x)
     s = sorted(shelters, key=lambda x: x.x)
     c = 0
     for i in range(l):
-        c = max(c, len(g.a_star(start=r[i], goal=s[i])) - 1)
+        c = max(c, len(a_star_cache(g, start=r[i], goal=s[i])) - 1)
     return c
 
 
 def solve_region2(g: Grid[str]):
     robots: set[Coord2] = set(g.find_all("@"))
-    shelters: set[Coord2] = set(g.find_all("S"))
+    frozen_rob = frozenset(robots)
+    shelters: frozenset[Coord2] = frozenset(g.find_all("S"))
 
-    to_visit: list[tuple[frozenset[Coord2], int, int]] = [
-        (frozenset(robots), 0, get_heurisitic(robots, shelters, g))
-    ]
-    to_visit_set = {frozenset(robots)}
+    to_visit: dict[int, dict[frozenset[Coord2], int]] = defaultdict(dict)
+    to_visit[get_heurisitic(frozen_rob, shelters, g)][frozen_rob] = 0
+
+    to_visit_dict = {frozen_rob: get_heurisitic(frozen_rob, shelters, g)}
     visited: dict[frozenset[Coord2], int] = {}
 
+    i = 0
     while robots != shelters:
-        to_visit = sorted(to_visit, key=lambda x: ((x[1] + x[2]) << 2) + x[1])  # WTF
-        cur_robots, i, _ = to_visit.pop(0)
-        visited[cur_robots] = i
-        for d in Vector2.all_directions(False):
-            new_rob = set()
-            for cr in cur_robots:
-                new_loc = cr + d
-                if g[new_loc] == "#":
-                    new_rob.add(cr)
+        if not (to_visit.get(i)):
+            i += 1
+            print(i)
+            continue
+
+        while to_visit[i]:
+            cur_robots, s = to_visit[i].popitem()
+            visited[cur_robots] = s
+            for d in Vector2.all_directions(False):
+                new_rob = set()
+                for cr in cur_robots:
+                    new_loc = cr + d
+                    if g[new_loc] == "#":
+                        new_rob.add(cr)
+                        continue
+                    new_rob.add(new_loc)
+                if new_rob == shelters:
+                    return s + 1
+                frozen_rob = frozenset(new_rob)
+                min_steps = s + 1 + get_heurisitic(frozen_rob, shelters, g)
+                if frozen_rob in visited:
                     continue
-                new_rob.add(new_loc)
-            if new_rob == shelters:
-                print(i + 1)
-                return i + 1
-            frozen_rob = frozenset(new_rob)
-            if frozen_rob not in to_visit_set:
-                to_visit.append(
-                    (frozen_rob, i + 1, get_heurisitic(new_rob, shelters, g))
-                )
-                to_visit_set.add(frozen_rob)
+                elif (
+                    frozen_rob in to_visit_dict
+                    and to_visit[to_visit_dict[frozen_rob]][frozen_rob] > min_steps
+                ):
+                    del to_visit[to_visit_dict[frozen_rob]][frozen_rob]
+
+                to_visit_dict[frozen_rob] = min_steps
+                to_visit[min_steps][frozen_rob] = s + 1
 
     raise ValueError("Solution not found")
 
@@ -112,5 +130,6 @@ def solve_2():
     return c
 
 
-print(solve_1())
-print(solve_2())
+cProfile.run("solve_2()")
+# print(solve_1())
+# print(solve_2())

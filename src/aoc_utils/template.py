@@ -1,5 +1,6 @@
 import re
 from collections import defaultdict
+from functools import cache
 from itertools import permutations
 from math import prod
 from statistics import median
@@ -10,6 +11,7 @@ from aoc_utils import (
     Grid,
     Vector2,
     Vector3,
+    a_star_cache,
     cycle_alpha_char,
     cycle_alpha_string,
     fetch_input,
