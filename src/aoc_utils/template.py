@@ -5,7 +5,7 @@ from itertools import permutations
 from math import prod
 from statistics import median
 
-from aoc_utils import (
+from aoc_lib import (
     Coord2,
     Coord3,
     Grid,
@@ -35,5 +35,5 @@ def solve_2():
     return c
 
 
-print(solve_1())
-print(solve_2())
+print(f"Part 1: {solve_1()}")
+print(f"Part 2: {solve_2()}")

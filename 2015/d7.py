@@ -3,7 +3,7 @@ from collections import defaultdict
 from math import prod
 from typing import TypedDict
 
-from aoc_utils import (
+from aoc_lib import (
     Coord2,
     Coord3,
     Grid,

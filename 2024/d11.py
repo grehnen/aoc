@@ -1,6 +1,6 @@
 from collections import defaultdict
 
-from aoc_utils import fetch_input, ints
+from aoc_lib import fetch_input, ints
 
 file_content: list[str] = fetch_input(__file__)
 
