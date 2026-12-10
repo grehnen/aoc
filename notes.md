@@ -1,0 +1,6 @@
+- debug
+- run with pypy (separate justfile command) (separate project with no numpy?)
+- scaffold example files (and run them automatically if they exist and have content)
+- AI disclaimer in the README
+- disable ai through settings where possible
+- auto-open pages in browser?

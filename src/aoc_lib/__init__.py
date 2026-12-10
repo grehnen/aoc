@@ -17,7 +17,7 @@ from aoc_lib.vector3 import *
 load_dotenv()
 
 
-def fetch_input(file_path: str) -> list[str]:
+def fetch_input(file_path: str) -> tuple[list[str], function]:
     year, day = get_date(file_path)
     file_dir = os.path.dirname(os.path.abspath(file_path))
     input_dir = os.path.join(file_dir, "input")

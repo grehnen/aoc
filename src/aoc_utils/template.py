@@ -20,7 +20,7 @@ from aoc_lib import (
     sorted_dict,
 )
 
-fc: list[str] = fetch_input(__file__)
+fc, output = fetch_input(__file__)
 
 
 def solve_1():
@@ -35,5 +35,5 @@ def solve_2():
     return c
 
 
-print(f"Part 1: {solve_1()}")
-print(f"Part 2: {solve_2()}")
+output(solve_1())
+output(solve_2())
