@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from aoc_utils import Grid, fetch_input
+from aoc_lib import Grid, fetch_input
 
 file_content: list[str] = fetch_input(__file__)
 

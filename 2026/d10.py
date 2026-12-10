@@ -6,7 +6,7 @@ from itertools import permutations
 from math import prod
 from statistics import median
 
-from aoc_utils import (
+from aoc_lib import (
     Coord2,
     Coord3,
     Grid,

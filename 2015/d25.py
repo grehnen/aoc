@@ -1,6 +1,6 @@
 from math import prod
 
-from aoc_utils import (
+from aoc_lib import (
     Coord2,
     Coord3,
     Grid,

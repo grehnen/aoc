@@ -1,4 +1,4 @@
-from aoc_utils import Coord2, Coord3, Grid, Vector2, Vector3, fetch_input, floats, ints
+from aoc_lib import Coord2, Coord3, Grid, Vector2, Vector3, fetch_input, floats, ints
 
 
 def solve_1(shapes: list[Grid], regions: list[tuple[int, int, list[int]]]):
