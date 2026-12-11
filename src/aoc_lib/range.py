@@ -1,3 +1,6 @@
+from heapq import heapify, heappop
+
+
 class Range:
     """
     Inclusive range
@@ -36,11 +39,17 @@ class Range:
     def __len__(self):
         return self.high - self.low + 1
 
-    def is_valid(self):
-        return self.low <= self.high
-
     def __iter__(self):
         yield from range(self.low, self.high + 1)
+
+    def __eq__(self, other: "Range") -> bool:
+        return self.low == other.low and self.high == other.high
+
+    def __lt__(self, other: "Range") -> bool:
+        return self.low < other.low
+
+    def is_valid(self):
+        return self.low <= self.high
 
     def is_connected(self, other: "Range") -> bool:
         return not (self.high < other.low - 1 or other.high < self.low - 1)
@@ -75,15 +84,15 @@ class Range:
     @staticmethod
     def merge_range_list(range_list: list["Range"]) -> list["Range"]:
         new_ranges: list[Range] = []
-        for r in range_list:
-            assert r.is_valid()
-            connected_ranges = []
-            for j, nr in enumerate(new_ranges):
-                if nr.is_connected(r):
-                    connected_ranges.append(j)
-
-            for j in reversed(connected_ranges):
-                r.merge_range(new_ranges.pop(j))
-            new_ranges.append(r)
+        heapify(range_list)
+        r = heappop(range_list)
+        while range_list:
+            nr = heappop(range_list)
+            if nr.is_connected(r):
+                r.merge_range(nr)
+            else:
+                new_ranges.append(r)
+                r = nr
+        new_ranges.append(r)
 
         return new_ranges
