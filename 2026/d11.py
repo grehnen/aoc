@@ -64,10 +64,18 @@ def reverse_instruction(
         case 1:
             return [cand_acc]
         case 2:
-            new_list = [acc]
+            new_list = []
             i1 = intl[1]
-            if i1 == 2385:
-                print(acc)
+
+            if i1 in acc:
+                acc_low, acc_high = acc.split(i1)
+                if lt:
+                    new_list.append(acc_high)
+                if gt:
+                    new_list.append(acc_low)
+            elif (lt and acc.low >= i1) or (gt and acc.high <= i1):
+                new_list.append(acc)
+
             if i1 in cand_acc:
                 ca_low, ca_high = cand_acc.split(i1)
                 if lt:
@@ -78,11 +86,9 @@ def reverse_instruction(
                     ca_high.low += 1
                     if ca_high.is_valid():
                         new_list.append(ca_high)
-
             elif (lt and cand_acc.high < i1) or (gt and cand_acc.low > i1):
                 new_list.append(cand_acc)
-            if gt and intl[1] == 2385 and acc.low == 2385:
-                print(new_list)
+
             return new_list
 
     raise ValueError("WTF")
@@ -106,18 +112,7 @@ def solve_2():
         for a in acc:
             new_acc += reverse_instruction(a, intl, plus, lt, gt)
         acc = Range.merge_range_list(new_acc)
-        # Debug
-        for r in acc:
-            for v in r:
-                dacc = v
-                for al in fc[-i - 1 :]:
-                    print(dacc, "->", run_instruction(dacc, al), al)
-                    dacc = run_instruction(dacc, al)
-                assert dacc == 2026, (
-                    f"{dacc} != 2026, caused by value {v}, resulted from reversing {fc[-i - 1]} (I think)"
-                )
 
-    print(sorted(acc, key=lambda x: x.low))
     return sum(len(a) for a in acc)
 
 
