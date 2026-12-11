@@ -14,6 +14,7 @@ class Range:
         if not (isinstance(low, int) and isinstance(high, int)):
             raise TypeError("Range() takes either a tuple or two integer arguments")
 
+        assert low <= high, f"low ({low}) > high ({high})"
         self.low: int = low
         self.high: int = high
 
@@ -24,7 +25,7 @@ class Range:
         return Range(self.low - other, self.high - other)
 
     def __rsub__(self, other: int):
-        return Range(other - self.low, other - self.high)
+        return Range(other - self.high, other - self.low)
 
     def __contains__(self, item: int):
         return self.low <= item and self.high >= item
@@ -32,12 +33,21 @@ class Range:
     def __repr__(self) -> str:
         return f"Range({self.low},{self.high})"
 
+    def __len__(self):
+        return self.high - self.low + 1
+
+    def is_valid(self):
+        return self.low <= self.high
+
+    def __iter__(self):
+        yield from range(self.low, self.high + 1)
+
     def is_connected(self, other: "Range") -> bool:
-        return not (self.high < other.low - 1 or self.low > other.high + 1)
+        return not (self.high < other.low - 1 or other.high < self.low - 1)
 
     def split(self, at: int, inclusive=True):
         assert at in self
-        return (Range(self.low), Range(at, self.high))
+        return (Range(self.low, at), Range(at, self.high))
 
     @staticmethod
     def create_ranges_from_set(int_set: set[int]) -> set["Range"]:
@@ -63,17 +73,17 @@ class Range:
         return self
 
     @staticmethod
-    def merge_range_list(range_set: list["Range"]) -> list["Range"]:
+    def merge_range_list(range_list: list["Range"]) -> list["Range"]:
         new_ranges: list[Range] = []
-        for i, r in enumerate(range_set):
+        for r in range_list:
+            assert r.is_valid()
             connected_ranges = []
-            for nr in new_ranges:
+            for j, nr in enumerate(new_ranges):
                 if nr.is_connected(r):
-                    connected_ranges.append(i)
+                    connected_ranges.append(j)
 
             for j in reversed(connected_ranges):
-                r.merge_range(new_ranges[j])
-            # delete but how? out of range when removinf multi
+                r.merge_range(new_ranges.pop(j))
             new_ranges.append(r)
 
         return new_ranges
