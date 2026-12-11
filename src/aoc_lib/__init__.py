@@ -11,6 +11,7 @@ from dotenv import load_dotenv
 from aoc_lib.coord2 import *
 from aoc_lib.coord3 import *
 from aoc_lib.grid import *
+from aoc_lib.range import *
 
 load_dotenv()
 

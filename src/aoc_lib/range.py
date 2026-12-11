@@ -1,0 +1,79 @@
+class Range:
+    """
+    Inclusive range
+    """
+
+    def __init__(self, *args: int | tuple[int, int]):
+        if len(args) == 1 and isinstance(args[0], tuple) and len(args[0]) == 2:
+            low, high = args[0]
+        elif len(args) == 2:
+            low, high = args
+        else:
+            raise TypeError("Range() takes either a tuple or two integer arguments")
+
+        if not (isinstance(low, int) and isinstance(high, int)):
+            raise TypeError("Range() takes either a tuple or two integer arguments")
+
+        self.low: int = low
+        self.high: int = high
+
+    def __add__(self, other: int):
+        return Range(self.low + other, self.high + other)
+
+    def __sub__(self, other: int):
+        return Range(self.low - other, self.high - other)
+
+    def __rsub__(self, other: int):
+        return Range(other - self.low, other - self.high)
+
+    def __contains__(self, item: int):
+        return self.low <= item and self.high >= item
+
+    def __repr__(self) -> str:
+        return f"Range({self.low},{self.high})"
+
+    def is_connected(self, other: "Range") -> bool:
+        return not (self.high < other.low - 1 or self.low > other.high + 1)
+
+    def split(self, at: int, inclusive=True):
+        assert at in self
+        return (Range(self.low), Range(at, self.high))
+
+    @staticmethod
+    def create_ranges_from_set(int_set: set[int]) -> set["Range"]:
+        ranges: set[Range] = set()
+        while int_set:
+            i = int_set.pop()
+            j = i
+            while i + 1 in int_set:
+                i += 1
+                int_set.remove(i)
+            while j - 1 in int_set:
+                j -= 1
+                int_set.remove(j)
+            ranges.add(Range(j, i))
+
+        return ranges
+
+    def merge_range(self, other: "Range") -> "Range":
+        assert self.is_connected(other)
+
+        self.low = min(self.low, other.low)
+        self.high = max(self.high, other.high)
+        return self
+
+    @staticmethod
+    def merge_range_list(range_set: list["Range"]) -> list["Range"]:
+        new_ranges: list[Range] = []
+        for i, r in enumerate(range_set):
+            connected_ranges = []
+            for nr in new_ranges:
+                if nr.is_connected(r):
+                    connected_ranges.append(i)
+
+            for j in reversed(connected_ranges):
+                r.merge_range(new_ranges[j])
+            # delete but how? out of range when removinf multi
+            new_ranges.append(r)
+
+        return new_ranges
