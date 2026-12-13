@@ -54,6 +54,12 @@ just check
 
 </details>
 
+## AI use
+
+Every puzzle solution, including the shared helpers in `src/aoc_lib/`, is
+written without AI. AI only helps with the harness (`src/aoc_utils/`, the
+`justfile`, `pyproject.toml`); see [AGENTS.md](AGENTS.md).
+
 ## Setup
 
 1. Install [uv](https://docs.astral.sh/uv/):
