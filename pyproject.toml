@@ -12,6 +12,7 @@ dependencies = [
 
 [project.scripts]
 new-day = "aoc_utils.scaffold:main"
+new-example = "aoc_utils.scaffold:new_example"
 run-day = "aoc_utils.runner:main"
 
 [dependency-groups]

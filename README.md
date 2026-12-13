@@ -5,15 +5,26 @@
 Run a day:
 
 ```sh
-just run          # run last modified solution file
-just run -t       # today's solution file
-just run 2025 1   # run solution file for year 2025, day 1
+just run                 # run last modified solution file
+just run -t              # today's solution file
+just run 2025 1          # run solution file for year 2025, day 1
+just run --no-examples   # skip examples, real input only
 ```
 
-Create a new day from the template (`src/aoc_utils/template.py`):
+Create a new day from the template (`src/aoc_utils/template.py`), plus an
+empty example file at `2025/examples/d1/1.txt`:
 
 ```sh
-just new 2025 13
+just new 2025 1
+```
+
+Add another example file (`2.txt`, `3.txt`, ...), picking the solution like
+`just run` does.
+
+```sh
+just example             # for the last modified solution file
+just example -t          # today's
+just example 2025 1
 ```
 
 Lint and format:

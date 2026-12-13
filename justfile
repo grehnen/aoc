@@ -2,13 +2,17 @@
 default:
     @just --list
 
-# Run a solution: `just run 2024 12`, `just run -t` for today's, or `just run` for the last modified one
+# Run a solution on its examples, then its input: `just run 2024 12`, `just run -t` for today's, or `just run` for the last modified one (`--no-examples` skips examples)
 run *args:
     @uv run run-day {{args}}
 
 # Create a new day from the template, e.g. `just new 2025 13`
 new year day:
     uv run new-day {{year}} {{day}}
+
+# Add an empty example file for the last modified solution (or `-t`, or `<year> <day>`)
+example *args:
+    @uv run new-example {{args}}
 
 # Lint (with autofix) and format
 lint:

@@ -5,14 +5,15 @@ from zoneinfo import ZoneInfo
 import requests
 
 
-def fetch_input(file_path: str) -> list[str]:
+def fetch_input(file_path: str, verbose: bool = True) -> list[str]:
     year, day = get_date(file_path)
     file_dir = os.path.dirname(os.path.abspath(file_path))
     input_dir = os.path.join(file_dir, "input")
     os.makedirs(input_dir, exist_ok=True)
     filename = os.path.join(input_dir, f"d{day}.txt")
     if os.path.exists(filename):
-        print(f"{filename} already exists. Skipping fetch.")
+        if verbose:
+            print(f"{filename} already exists. Skipping fetch.")
         return get_file_content(filename)
 
     session_cookie = os.getenv("SESSION_COOKIE")
