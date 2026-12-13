@@ -1,7 +1,8 @@
 from collections import defaultdict
 from functools import cmp_to_key
 
-from aoc_lib import Grid, fetch_input, ints
+from aoc_lib import Grid, ints
+from aoc_utils.fetch_input import fetch_input
 
 file_content: list[str] = fetch_input(__file__)
 

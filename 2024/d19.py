@@ -1,6 +1,7 @@
 from collections import defaultdict
 
-from aoc_lib import Coord2, Grid, Vector2, fetch_input, floats, ints
+from aoc_lib import Coord2, Grid, Vector2, floats, ints
+from aoc_utils.fetch_input import fetch_input
 
 file_content: list[str] = fetch_input(__file__)
 towels: dict[int, set[str]] = defaultdict(set)

@@ -32,6 +32,7 @@ class Coord3:
     def __repr__(self) -> str:
         return f"({self.x}, {self.y}, {self.z})"
 
+
 class Vector3(Coord3):
     def __init__(self, *args: int | tuple[int, int, int] | Coord3) -> None:
         if len(args) == 1 and isinstance(args[0], Coord3):

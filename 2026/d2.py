@@ -10,10 +10,10 @@ from aoc_lib import (
     Grid,
     Vector2,
     Vector3,
-    fetch_input,
     floats,
     ints,
 )
+from aoc_utils.fetch_input import fetch_input
 
 f_c: list[str] = fetch_input(__file__)
 

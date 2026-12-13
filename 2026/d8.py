@@ -13,11 +13,11 @@ from aoc_lib import (
     Vector3,
     cycle_alpha_char,
     cycle_alpha_string,
-    fetch_input,
     floats,
     ints,
     sorted_dict,
 )
+from aoc_utils.fetch_input import fetch_input
 
 fc: list[str] = fetch_input(__file__)
 
@@ -52,11 +52,11 @@ def get_char_for_i(i: int):
     s_l = len(seed)
 
     # Figure out which step this char was written
-    s: float = (-1 + (1 + 8 * (i - s_l)) ** 0.5) / 2 # reverse summation
+    s: float = (-1 + (1 + 8 * (i - s_l)) ** 0.5) / 2  # reverse summation
     step_ceil = int(s) + 1
 
     # Figure out it's index in that step
-    seq_start = int((step_ceil * (step_ceil + 1)) / 2) + s_l - 1 # summation
+    seq_start = int((step_ceil * (step_ceil + 1)) / 2) + s_l - 1  # summation
     seq_i = i - seq_start
 
     return get_char_for_i(step_ceil - seq_i)

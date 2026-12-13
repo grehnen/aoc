@@ -15,12 +15,12 @@ from aoc_lib import (
     a_star_cache,
     cycle_alpha_char,
     cycle_alpha_string,
-    fetch_input,
     floats,
     ints,
     parse_nested,
     sorted_dict,
 )
+from aoc_utils.fetch_input import fetch_input
 
 fc = fetch_input(__file__)
 
