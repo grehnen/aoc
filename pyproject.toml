@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Advent of Code solutions"
 requires-python = ">=3.12"
 dependencies = [
-    "numpy",
+    "numpy; platform_python_implementation == 'CPython'",
     "python-dotenv",
     "requests",
     "z3-solver",

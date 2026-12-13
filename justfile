@@ -6,6 +6,10 @@ default:
 run *args:
     @uv run run-day {{args}}
 
+# Like `run`, but under PyPy (solutions that import numpy won't work)
+pypy *args:
+    @UV_PROJECT_ENVIRONMENT=.venv-pypy uv run -q --no-dev --python pypy3.12 run-day {{args}}
+
 # Create a new day from the template, e.g. `just new 2025 13`
 new year day:
     uv run new-day {{year}} {{day}}

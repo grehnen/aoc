@@ -9,6 +9,7 @@ just run                 # run last modified solution file
 just run -t              # today's solution file
 just run 2025 1          # run solution file for year 2025, day 1
 just run --no-examples   # skip examples, real input only
+just pypy 2025 1         # same arguments as run, under PyPy (no numpy)
 ```
 
 Create a new day from the template (`src/aoc_utils/template.py`), plus an

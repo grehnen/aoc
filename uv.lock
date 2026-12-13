@@ -7,7 +7,7 @@ name = "aoc"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "numpy" },
+    { name = "numpy", marker = "platform_python_implementation == 'CPython'" },
     { name = "python-dotenv" },
     { name = "requests" },
     { name = "z3-solver" },
@@ -20,7 +20,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "numpy" },
+    { name = "numpy", marker = "platform_python_implementation == 'CPython'" },
     { name = "python-dotenv" },
     { name = "requests" },
     { name = "z3-solver" },

@@ -3,3 +3,4 @@ examples
 __pycache__
 .env
 .venv
+.venv-pypy
