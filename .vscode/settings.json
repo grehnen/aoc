@@ -10,5 +10,23 @@
     }
   },
   "editor.tabSize": 4,
-  "python.terminal.useEnvFile": true
+  "python.terminal.useEnvFile": true,
+
+  // No unprompted AI: completions, next-edit suggestions, AI quick fixes, hints
+  "github.copilot.enable": { "*": false },
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "editor.inlineSuggest.enabled": false,
+  "github.copilot.editor.enableCodeActions": false,
+  "github.copilot.renameSuggestions.triggerAutomatically": false,
+  "inlineChat.fixDiagnostics": false,
+  "inlineChat.affordance": "off",
+  "workbench.editor.empty.hint": "hidden",
+  "python.analysis.aiCodeActions": {
+    "implementAbstractClasses": false,
+    "generateSymbol": false,
+    "convertFormatString": false
+  },
+
+  // Chat follows the same rules as Claude
+  "chat.useAgentsMdFile": true
 }
