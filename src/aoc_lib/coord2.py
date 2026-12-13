@@ -75,6 +75,11 @@ class Coord2:
     def __mod__(self, other: "Coord2") -> "Coord2":
         return Coord2(self.x % other.x, self.y % other.y)
 
+    def __lt__(self, other: "Coord2"):
+        if self.y == other.y:
+            return self.x < other.x
+        return self.y < other.y
+
     def get_line_to(self, other: "Coord2", overstep=0) -> list["Coord2"]:
         if self.x == other.x:
             step = 1 if self.y < other.y else -1

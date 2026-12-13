@@ -42,6 +42,9 @@ class Grid[T]:
             " ".join(cell.rjust(cell_width) for cell in row) for row in cells
         )
 
+    def __repr__(self) -> str:
+        return str(self)
+
     def __contains__(self, pos: Coord2 | tuple[int, int]) -> bool:
         x, y = pos
         return 0 <= x < self.width and 0 <= y < self.height

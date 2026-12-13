@@ -1,6 +1,7 @@
 import re
 from collections import defaultdict
 from functools import cache
+from heapq import heapify, heappop, heappush
 from itertools import permutations
 from math import prod
 from statistics import median
