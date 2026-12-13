@@ -1,4 +1,5 @@
 import sys
+import time
 import traceback
 from collections.abc import Callable
 from pathlib import Path
@@ -62,13 +63,19 @@ def _part_calls(parts: tuple[Callable[..., object], ...]) -> list[Part]:
 
 
 def _run_input(label: str, calls: list[Part], lines: list[str]) -> bool:
-    """Print each part's answer under `label`. Returns True if any part raised."""
+    """Print each part's answer under `label`, then their times and total.
+
+    Returns True if any part raised.
+    """
     print(label, flush=True)
     failed = False
+    times = []
     for i, call in enumerate(calls, start=1):
+        start = time.perf_counter()
         try:
             answer = call(lines)
         except Exception as e:  # noqa: BLE001 - report any solution error, keep going
+            times.append(time.perf_counter() - start)
             print(f"  Part {i}: error", flush=True)
             # Skip this frame so the traceback starts in the solution.
             if e.__traceback__ is not None:
@@ -77,5 +84,21 @@ def _run_input(label: str, calls: list[Part], lines: list[str]) -> bool:
             print(indent(message, "    "), end="", file=sys.stderr, flush=True)
             failed = True
         else:
+            times.append(time.perf_counter() - start)
             print(f"  Part {i}: {answer}", flush=True)
+    parts = " + ".join(format_duration(t) for t in times)
+    print(f"  Time: {parts} = {format_duration(sum(times))}", flush=True)
     return failed
+
+
+def format_duration(seconds: float) -> str:
+    """3 significant figures in µs, ms or s; minutes and seconds from 60 s up."""
+    if seconds >= 60:
+        minutes, secs = divmod(round(seconds), 60)
+        return f"{minutes}m {secs}s"
+    for unit, scale in (("s", 1), ("ms", 1e-3), ("µs", 1e-6)):
+        if seconds >= scale:
+            break
+    value = seconds / scale
+    decimals = 2 if value < 10 else 1 if value < 100 else 0
+    return f"{value:.{decimals}f} {unit}"
