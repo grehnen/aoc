@@ -1,8 +1,25 @@
-type Nested = list[Nested] | list[str]
+from typing import Any, Literal, overload
+
+type Nested = list[Nested | str]
 
 
-def parse_nested(input: list[str]) -> Nested:
+@overload
+def parse_nested(input: list[str], depth: Literal[1]) -> list[list[str]]: ...
+@overload
+def parse_nested(input: list[str], depth: Literal[2]) -> list[list[list[str]]]: ...
+@overload
+def parse_nested(
+    input: list[str], depth: Literal[3]
+) -> list[list[list[list[str]]]]: ...
+@overload
+def parse_nested(
+    input: list[str], depth: Literal[4]
+) -> list[list[list[list[list[str]]]]]: ...
+def parse_nested(input: list[str], depth: int) -> Any:
     max_nest_level = get_max_nest_level(input)
+    assert depth == max_nest_level, (
+        f"Expected nesting depth {depth}, input has {max_nest_level}"
+    )
     index = [0] * max_nest_level
     nested_input: Nested = []
     blank_count = 0
@@ -31,11 +48,13 @@ def get_max_nest_level(input: list[str]):
     return max_empty_lines
 
 
-def set_nested_value(nested: list, index: list[int], value):
+def set_nested_value(nested: Nested, index: list[int], value: str):
     for i in index:
         if len(nested) <= i:
             nested.append([])
-        nested = nested[i]
+        child = nested[i]
+        assert isinstance(child, list)
+        nested = child
 
     nested.append(value)
 

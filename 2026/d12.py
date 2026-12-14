@@ -19,6 +19,7 @@ from aoc_lib import (
     fetch_input,
     floats,
     ints,
+    parse_nested,
     sorted_dict,
 )
 
@@ -31,26 +32,13 @@ class Location(NamedTuple):
 
 
 def parse_input() -> tuple[dict[str, Grid[str]], dict[str, Grid[str]], int]:
-    room = ""
-    empty_line_index = 0
     recursive: dict[str, Grid[str]] = {}
     mundane: dict[str, Grid[str]] = {}
-    cur_grid = []
-    for l in fc:
-        if "Room" in l:
-            room = l[6]
-            empty_line_index = 0
-        elif not l:
-            if empty_line_index == 1:
-                recursive[room] = Grid(cur_grid)
-            if empty_line_index == 2:
-                mundane[room] = Grid(cur_grid)
+    for g in parse_nested(fc, 2):
+        room = g[0][0][6]
+        recursive[room] = Grid(g[1])
+        mundane[room] = Grid(g[2])
 
-            empty_line_index += 1
-            cur_grid = []
-            continue
-        cur_grid.append(l)
-    mundane[room] = Grid(cur_grid)
     room_size = next(iter(mundane.values())).width
     return recursive, mundane, room_size
 
