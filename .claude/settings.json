@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/20*/**)",
+      "Edit(/src/aoc_lib/**)"
+    ]
+  }
+}

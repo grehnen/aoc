@@ -1,6 +1,6 @@
 import re
 
-from aoc_lib import fetch_input
+from aoc_utils.fetch_input import fetch_input
 
 file_content: list[str] = fetch_input(__file__)
 

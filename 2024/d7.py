@@ -1,4 +1,5 @@
-from aoc_lib import fetch_input, ints
+from aoc_lib import ints
+from aoc_utils.fetch_input import fetch_input
 
 file_content_a: list[str] = fetch_input(__file__)
 file_content_b: list[str] = file_content_a.copy()

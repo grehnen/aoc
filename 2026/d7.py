@@ -14,11 +14,11 @@ from aoc_lib import (
     Vector3,
     cycle_alpha_char,
     cycle_alpha_string,
-    fetch_input,
     floats,
     ints,
     sorted_dict,
 )
+from aoc_utils.fetch_input import fetch_input
 
 fc: list[str] = fetch_input(__file__)
 

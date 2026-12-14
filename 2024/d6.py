@@ -2,7 +2,8 @@ import multiprocessing
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime
 
-from aoc_lib import Coord2, Grid, fetch_input
+from aoc_lib import Coord2, Grid
+from aoc_utils.fetch_input import fetch_input
 
 ORIENTATIONS: list[Coord2] = [(0, -1), (1, 0), (0, 1), (-1, 0)]
 

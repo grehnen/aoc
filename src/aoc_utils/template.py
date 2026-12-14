@@ -15,27 +15,24 @@ from aoc_lib import (
     a_star_cache,
     cycle_alpha_char,
     cycle_alpha_string,
-    fetch_input,
     floats,
     ints,
     parse_nested,
     sorted_dict,
 )
+from aoc_utils.harness import run
 
-fc: list[str] = fetch_input(__file__)
 
-
-def solve_1():
+def solve_1(fc: list[str]):
     c = 0
 
     return c
 
 
-def solve_2():
+def solve_2(fc: list[str]):
     c = 0
 
     return c
 
 
-print(f"Part 1: {solve_1()}")
-print(f"Part 2: {solve_2()}")
+run(__file__, solve_1, solve_2)
