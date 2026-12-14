@@ -18,6 +18,7 @@ from aoc_lib import (
     fetch_input,
     floats,
     ints,
+    parse_nested,
     sorted_dict,
 )
 
